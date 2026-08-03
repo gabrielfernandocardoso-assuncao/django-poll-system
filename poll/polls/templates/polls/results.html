@@ -1,0 +1,17 @@
+{% extends 'polls/base.html' %}
+
+{% block title %} Results {% endblock %}
+
+{% block content %}
+    <div class="col-12">
+        <h1>Question {{ question.id }}: {{ question.text }}</h1>
+        {% for choice in choices %}
+            <ol>
+                <li>{{ question.text }}</li>
+                <ul>
+                    <li>{{ choice.total_votes }}</li>
+                </ul>
+            </ol>
+        {% endfor %}
+    </div>
+{% endblock %}

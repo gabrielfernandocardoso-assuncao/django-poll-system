@@ -5,13 +5,17 @@
 {% block content %}
     {% if user.is_authenticated %}
         <div class="col-12">
-            <form action="{% url 'vote' question.id%}" method="post" >
-                {% csrf_token %}
-                {% for choice in choices %}
-                    <input type="radio" name="choice_id" value="{{ choice.id }}"> {{ choice.text }}
-                {% endfor %}
-                <br>
-                <button type="submit" name="submit" class="btn btn-primary mt-2">Vote</button>
+            <form action="{% url 'vote' question.id %}" method="post" >
+                {% if voted != True %}
+                    {% csrf_token %}
+                    {% for choice in choices %}
+                        <input type="radio" name="choice_id" value="{{ choice.id }}"> {{ choice.text }}
+                    {% endfor %}
+                    <br>
+                    <button type="submit" name="submit" class="btn btn-primary mt-2">Vote</button>
+                {% else %}
+                    <a href="{% url 'results' question.id %}">Show Results</a>
+                {% endif %}
             </form>
         </div>
     {% endif %}
