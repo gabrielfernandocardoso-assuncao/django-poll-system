@@ -3,19 +3,15 @@
 {% block title %} Main {% endblock %}
 
 {% block content %}
-    {% include 'polls/nav.html' %} 
-    <div class="col-12 mt-3">
-
-    </div>
     <p>Main page</p>
     {% for question in questions %}
         <div class="card" style="width: 18rem;">
         <div class="card-body">
-            <h5 class="card-title">Question: {{ question.id }}</h5>
+            <h5 class="card-title"><a href="{% url 'question_detail' question.id %}">Question: {{ question.id }}</a></h5>
             <p class="card-text">{{ question.text }}</p>
             <hr>
             <p>Owner: {{ question.owner }}</p>
-            <a href="#" class="btn btn-primary">Choice</a>
+            <a href="{% url 'question_detail' question.id %}" class="btn btn-primary">Choice</a>
         </div>
         </div>
     {% empty %}
