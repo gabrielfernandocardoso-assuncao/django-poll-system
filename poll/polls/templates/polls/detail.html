@@ -3,14 +3,16 @@
 {% block title %} Details {% endblock %}
 
 {% block content %}
-    <div class="col-12">
-        <form action="" method="post" >
-            {% csrf_token %}
-            {% for choice in choices %}
-                <input type="radio" name="choice_id" value="{{ choice.id }}"> {{ choice.text }}
-            {% endfor %}
-            <br>
-            <button type="submit" name="submit" class="btn btn-primary mt-2">Vote</button>
-        </form>
-    </div>
+    {% if user.is_authenticated %}
+        <div class="col-12">
+            <form action="{% url 'vote' question.id%}" method="post" >
+                {% csrf_token %}
+                {% for choice in choices %}
+                    <input type="radio" name="choice_id" value="{{ choice.id }}"> {{ choice.text }}
+                {% endfor %}
+                <br>
+                <button type="submit" name="submit" class="btn btn-primary mt-2">Vote</button>
+            </form>
+        </div>
+    {% endif %}
 {% endblock %}
