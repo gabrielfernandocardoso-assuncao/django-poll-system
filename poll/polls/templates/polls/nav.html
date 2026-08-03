@@ -1,19 +1,16 @@
-<div class="col-12 mt-4">
-    <div class="row">
-        {% if user.is_authenticated %}
-            <div class="col-3 d-flex gap-3">
-                <a href="#">Logout</a>
-                -
-                <a href="{% url 'index' %}">Main page</a>
-            </div>   
-        {% else %}
-            <div class="col-3 d-flex gap-3">
-                <a href="#">Register</a>
-                -
-                <a href="">Login</a>
-            </div>   
-        {% endif %}
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #6C63FF;">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="{% url 'index' %}">🎯 Quizies</a>
+        
+        <div class="d-flex align-items-center">
+            {% if user.is_authenticated %}
+                <span class="text-white me-3 fw-bold">Olá, {{ user.username }}!</span>
+                <a href="{% url 'index' %}" class="btn btn-outline-light btn-sm me-2">Página Principal</a>
+                <a href="#" class="btn btn-light btn-sm text-primary fw-bold">Sair</a>
+            {% else %}
+                <a href="" class="btn btn-outline-light me-2">Entrar</a>
+                <a href="#" class="btn btn-warning fw-bold text-dark">Cadastrar</a>
+            {% endif %}
+        </div>
     </div>
-</div>
-
-<hr>
+</nav>

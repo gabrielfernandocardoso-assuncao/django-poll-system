@@ -1,22 +1,42 @@
 {% extends 'polls/base.html' %}
 
-{% block title %} Details {% endblock %}
+{% block title %} Votação {% endblock %}
 
 {% block content %}
-    {% if user.is_authenticated %}
-        <div class="col-12">
-            <form action="{% url 'vote' question.id %}" method="post" >
+{% if user.is_authenticated %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card quiz-card p-5">
+            <h2 class="text-center fw-bold text-dark mb-5">{{ question.text }}</h2>
+            
+            <form action="{% url 'vote' question.id %}" method="post" id="form-votacao">
                 {% if voted != True %}
                     {% csrf_token %}
-                    {% for choice in choices %}
-                        <input type="radio" name="choice_id" value="{{ choice.id }}"> {{ choice.text }}
-                    {% endfor %}
-                    <br>
-                    <button type="submit" name="submit" class="btn btn-primary mt-2">Vote</button>
+                    
+                    <div class="d-grid gap-3 mb-4">
+                        {% for choice in choices %}
+                            <!-- Botão de rádio oculto, estilizado como um botão em bloco -->
+                            <input type="radio" class="btn-check" name="choice_id" id="choice_{{ choice.id }}" value="{{ choice.id }}" required>
+                            <label class="btn btn-outline-primary btn-quiz py-4 fs-5" for="choice_{{ choice.id }}">
+                                {{ choice.text }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" name="submit" class="btn btn-success btn-quiz py-3 fs-4 shadow">
+                            Confirmar Voto
+                        </button>
+                    </div>
                 {% else %}
-                    <a href="{% url 'results' question.id %}">Show Results</a>
+                    <div class="text-center">
+                        <h4 class="text-success fw-bold mb-4">Você já participou deste quiz!</h4>
+                        <a href="{% url 'results' question.id %}" class="btn btn-primary btn-quiz py-3 px-5">Mostrar Resultados</a>
+                    </div>
                 {% endif %}
             </form>
         </div>
-    {% endif %}
+    </div>
+</div>
+{% endif %}
 {% endblock %}
